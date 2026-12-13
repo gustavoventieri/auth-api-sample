@@ -12,9 +12,9 @@ public class JwtAccessTokenValidator implements ValidateAccessTokenUseCase {
 
     private final JWTVerifier verifier;
 
-    public JwtAccessTokenValidator(JwtProperties properties) {
+    public JwtAccessTokenValidator(JwtProperties properties, JwtKeyProvider keys) {
 
-        Algorithm algorithm = Algorithm.HMAC256(properties.secret());
+        Algorithm algorithm = Algorithm.RSA256(keys.publicKey(), null);
 
         this.verifier = JWT
                 .require(algorithm)

@@ -155,7 +155,7 @@ Todas as rotas usam o prefixo de contexto `/api/v1`.
 
 ## Segurança
 
-- **JWT (HMAC256)** para access token, com `issuer`, `subject` (id do usuário) e `role` como claim, tempo de expiração configurável.
+- **JWT (RS256, chave assimétrica)** para access token — a chave pública é exposta em `GET /api/v1/.well-known/jwks.json` (JWKS) e `GET /api/v1/.well-known/public-key.pem` para que outros serviços validem o token, com `issuer`, `subject` (id do usuário) e `role` como claim, tempo de expiração configurável.
 - **Refresh Token opaco**, gerado aleatoriamente e armazenado **apenas como hash** (nunca em texto puro) — mesmo padrão aplicado ao código OTP de verificação de e-mail.
 - **MFA TOTP obrigatório** (RFC 6238): segredo criptografado com **AES-256-GCM** (`MFA_ENCRYPTION_KEY`), desafio de login de uso único com expiração de 5 min e limite de tentativas, bloqueio de reutilização de código e códigos de recuperação armazenados só como hash. Detalhes em [docs/mfa-totp.md](docs/mfa-totp.md).
 - **BCrypt** com *strength* configurável via variável de ambiente para hashing de senha.

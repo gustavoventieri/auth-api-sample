@@ -14,11 +14,13 @@ import java.util.Date;
 public class JwtAccessTokenGenerator implements GenerateAccessTokenUseCase {
 
     private final JwtProperties properties;
+    private final JwtKeyProvider keys;
     private final Algorithm algorithm;
 
-    public JwtAccessTokenGenerator(JwtProperties properties) {
+    public JwtAccessTokenGenerator(JwtProperties properties, JwtKeyProvider keys) {
         this.properties = properties;
-        this.algorithm = Algorithm.HMAC256(properties.secret());
+        this.keys = keys;
+        this.algorithm = Algorithm.RSA256(keys.publicKey(), keys.privateKey());
     }
 
     @Override
@@ -27,6 +29,7 @@ public class JwtAccessTokenGenerator implements GenerateAccessTokenUseCase {
         Instant now = Instant.now();
 
         return JWT.create()
+                .withKeyId(keys.keyId())
                 .withIssuer(properties.issuer())
                 .withSubject(userId)
                 .withClaim("role", role.name())
