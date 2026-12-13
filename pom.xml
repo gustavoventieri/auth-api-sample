@@ -15,12 +15,6 @@
         <java.version>21</java.version>
         <maven.compiler.release>21</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-
-        <!--
-            Overrides de versões gerenciadas pelo spring-boot-dependencies BOM (4.1.0),
-            aplicadas para corrigir vulnerabilidades reportadas pelo scan de segurança
-            (Grype) até que o Spring Boot atualize essas dependências por padrão.
-        -->
     </properties>
 
     <modules>
