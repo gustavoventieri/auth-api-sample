@@ -7,10 +7,10 @@
         <artifactId>spring-boot-starter-parent</artifactId>
         <version>4.1.2</version>
     </parent>
-    <groupId>com.financial.api</groupId>
+    <groupId>com.auth</groupId>
     <artifactId>framework</artifactId>
-    <name>Auth API Framework</name>
-    <description>Auth API Framework</description>
+    <name>AuthKit Framework</name>
+    <description>AuthKit Framework</description>
     <properties>
         <java.version>21</java.version>
         <postgresql.version>42.7.12</postgresql.version>

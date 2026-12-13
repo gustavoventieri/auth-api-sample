@@ -17,7 +17,7 @@ class TotpAdapterTest {
     private static final long STEP = NOW / 30;
 
     private final AtomicLong clock = new AtomicLong(NOW);
-    private final TotpAdapter adapter = new TotpAdapter(new MfaProperties("Financial API", null), clock::get);
+    private final TotpAdapter adapter = new TotpAdapter(new MfaProperties("AuthKit", null), clock::get);
 
     private static String codeAt(long step) throws Exception {
         return new DefaultCodeGenerator(HashingAlgorithm.SHA1, 6).generate(SECRET, step);
@@ -59,9 +59,9 @@ class TotpAdapterTest {
     void buildsGoogleAuthenticatorCompatibleUri() {
         String uri = adapter.buildOtpAuthUri(SECRET, "user@email.com");
 
-        assertTrue(uri.startsWith("otpauth://totp/Financial%20API%3Auser%40email.com?"), uri);
+        assertTrue(uri.startsWith("otpauth://totp/AuthKit%3Auser%40email.com?"), uri);
         assertTrue(uri.contains("secret=" + SECRET));
-        assertTrue(uri.contains("issuer=Financial%20API"));
+        assertTrue(uri.contains("issuer=AuthKit"));
         assertTrue(uri.contains("algorithm=SHA1"));
         assertTrue(uri.contains("digits=6"));
         assertTrue(uri.contains("period=30"));

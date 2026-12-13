@@ -1,4 +1,4 @@
-# Auth API Sample
+# AuthKit
 
 Uma API de autenticação e autorização construída em **Java 21 + Spring Boot**, aplicando **Clean Architecture**, **Arquitetura Hexagonal (Ports & Adapters)** e princípios de **Domain-Driven Design (DDD)**.
 
@@ -34,7 +34,7 @@ O projeto nasceu como o módulo de autenticação de uma plataforma financeira m
 
 ## Sobre o projeto
 
-O **Auth API Sample** implementa um fluxo completo de autenticação stateless com **JWT + Refresh Token rotativo**, cadastro com **verificação de e-mail via código OTP**, controle de sessões (revogação individual) e **autorização baseada em papéis (RBAC)** com uma anotação customizada.
+O **AuthKit** implementa um fluxo completo de autenticação stateless com **JWT + Refresh Token rotativo**, cadastro com **verificação de e-mail via código OTP**, controle de sessões (revogação individual) e **autorização baseada em papéis (RBAC)** com uma anotação customizada.
 
 O foco do projeto não é só "fazer login funcionar", mas mostrar como organizar uma API real:
 
@@ -105,7 +105,7 @@ Essa separação garante que as regras de autenticação (ex.: "refresh token ex
 ## Estrutura de pastas
 
 ```
-auth-api-sample/
+authkit/
 ├── core/                         # Domínio + regras de negócio (framework-agnostic)
 │   └── src/main/java/com/auth/core/
 │       ├── auth/
@@ -181,8 +181,8 @@ Todas as rotas usam o prefixo de contexto `/api/v1`.
 
 ```bash
 # 1. Clone o repositório
-git clone https://github.com/gustavoventieri/auth-api-sample.git
-cd auth-api-sample
+git clone https://github.com/gustavoventieri/authkit.git
+cd authkit
 
 # 2. Configure as variáveis de ambiente
 cp framework/.env.properties.example framework/.env.properties
@@ -202,8 +202,8 @@ A API sobe em `http://localhost:8080/api/v1` (porta configurável via `APP_PORT`
 Alternativamente, é possível construir e rodar tudo via Docker:
 
 ```bash
-docker build -t auth-api-sample .
-docker run --env-file framework/.env.properties -p 8080:8080 auth-api-sample
+docker build -t authkit .
+docker run --env-file framework/.env.properties -p 8080:8080 authkit
 ```
 
 ## Documentação da API

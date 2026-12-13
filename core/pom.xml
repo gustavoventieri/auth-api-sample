@@ -15,7 +15,7 @@
   <artifactId>core</artifactId>
   <packaging>jar</packaging>
 
-  <name>Auth API Core</name>
+  <name>AuthKit Core</name>
 
   <properties>
     <lombok.version>1.18.46</lombok.version>

@@ -15,7 +15,7 @@ import org.springframework.context.annotation.Configuration;
 public class OpenApiConfiguration {
 
     @Bean
-    public OpenAPI financialApi() {
+    public OpenAPI authKitApi() {
 
         return new OpenAPI()
                 .components(
@@ -30,9 +30,9 @@ public class OpenApiConfiguration {
                 )
 
                 .info(new Info()
-                        .title("Financial API")
+                        .title("AuthKit")
                         .description("""
-                                Financial API built with Clean Architecture
+                                AuthKit built with Clean Architecture
                                 and Hexagonal Architecture.
                                 """)
                         .version("v1")
@@ -46,7 +46,7 @@ public class OpenApiConfiguration {
                 .externalDocs(
                         new ExternalDocumentation()
                                 .description("Project Repository")
-                                .url("https://github.com/seuusuario/financial-api")
+                                .url("https://github.com/gustavoventieri/authkit")
                 );
     }
 }

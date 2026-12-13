@@ -46,7 +46,7 @@ flowchart LR
 2. O segredo vai para o app dentro de uma URI `otpauth://`, normalmente em forma de QR code:
 
    ```
-   otpauth://totp/Financial%20API:joao%40email.com?secret=JBSW...&issuer=Financial%20API&algorithm=SHA1&digits=6&period=30
+   otpauth://totp/AuthKit:joao%40email.com?secret=JBSW...&issuer=AuthKit&algorithm=SHA1&digits=6&period=30
    ```
 
 3. A partir daí **os dois lados guardam o mesmo segredo**: o app no celular e o servidor no
@@ -285,7 +285,7 @@ primeira chamada. Nos outros casos, pode omitir.
   "message": "Scan the QR code with your authenticator app",
   "data": {
     "secret": "JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP",
-    "otpAuthUri": "otpauth://totp/Financial%20API%3Ajoao%40email.com?secret=JBSW...&issuer=Financial%20API&algorithm=SHA1&digits=6&period=30",
+    "otpAuthUri": "otpauth://totp/AuthKit%3Ajoao%40email.com?secret=JBSW...&issuer=AuthKit&algorithm=SHA1&digits=6&period=30",
     "qrCode": "data:image/png;base64,iVBORw0KGgo..."
   }
 }
@@ -434,7 +434,7 @@ Variáveis novas no `framework/env.properties`:
 | Variável             | Obrigatória | Exemplo / padrão           | Descrição                                                                 |
 |----------------------|:-----------:|----------------------------|---------------------------------------------------------------------------|
 | `MFA_ENCRYPTION_KEY` | ✅          | `openssl rand -base64 32`  | Chave AES (Base64, 16/24/32 bytes; use 32) que criptografa os segredos TOTP |
-| `MFA_ISSUER`         | ❌          | `Financial API`            | Nome exibido no app autenticador                                          |
+| `MFA_ISSUER`         | ❌          | `AuthKit`            | Nome exibido no app autenticador                                          |
 
 ```bash
 echo "MFA_ENCRYPTION_KEY=$(openssl rand -base64 32)" >> framework/env.properties
@@ -453,7 +453,7 @@ No `application.yaml`:
 app:
   security:
     mfa:
-      issuer: ${MFA_ISSUER:Financial API}
+      issuer: ${MFA_ISSUER:AuthKit}
       encryption-key: ${MFA_ENCRYPTION_KEY}
 ```
 
@@ -700,7 +700,7 @@ A resposta traz `secret`, `otpAuthUri` e `qrCode`. Há duas formas de vincular o
 - **Pelo QR code:** copie o valor de `qrCode` (`data:image/png;base64,...`) e **cole na barra de
   endereço do navegador**. A imagem do QR aparece e você escaneia com o celular.
 
-O app passa a mostrar "Financial API (joao@email.com)" com um código que muda a cada 30 s.
+O app passa a mostrar "AuthKit (joao@email.com)" com um código que muda a cada 30 s.
 
 **4. Confirmar o vínculo: `POST /auth/mfa/totp/setup/confirm`**
 
