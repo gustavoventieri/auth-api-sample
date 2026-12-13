@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Test;
 
 import java.math.BigInteger;
 import java.security.KeyFactory;
+import java.security.KeyPairGenerator;
 import java.security.interfaces.RSAPublicKey;
 import java.security.spec.RSAPublicKeySpec;
 import java.time.Duration;
@@ -19,8 +20,21 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class JwtRs256Test {
 
-    private final JwtProperties props = new JwtProperties(null, null, null, "test-issuer", Duration.ofMinutes(5));
+    private final JwtProperties props = propsWithNewKey(null);
     private final JwtKeyProvider keys = new JwtKeyProvider(props);
+
+    private static JwtProperties propsWithNewKey(String keyId) {
+        try {
+            KeyPairGenerator generator = KeyPairGenerator.getInstance("RSA");
+            generator.initialize(2048);
+            String pem = "-----BEGIN PRIVATE KEY-----\n"
+                    + Base64.getMimeEncoder(64, "\n".getBytes()).encodeToString(generator.generateKeyPair().getPrivate().getEncoded())
+                    + "\n-----END PRIVATE KEY-----";
+            return new JwtProperties(pem, null, keyId, "test-issuer", Duration.ofMinutes(5));
+        } catch (Exception e) {
+            throw new IllegalStateException(e);
+        }
+    }
 
     @Test
     void tokenSignedWithPrivateKeyIsValidatedByApiAndByConsumerUsingOnlyJwks() throws Exception {
@@ -42,9 +56,16 @@ class JwtRs256Test {
 
     @Test
     void tokenFromAnotherKeyIsRejected() {
-        JwtKeyProvider other = new JwtKeyProvider(props);
-        String forged = new JwtAccessTokenGenerator(props, other).execute("user-1", Roles.values()[0]);
+        JwtProperties otherProps = propsWithNewKey(null);
+        JwtKeyProvider other = new JwtKeyProvider(otherProps);
+        String forged = new JwtAccessTokenGenerator(otherProps, other).execute("user-1", Roles.values()[0]);
         assertFalse(new JwtAccessTokenValidator(props, keys).execute(forged));
+    }
+
+    @Test
+    void missingPrivateKeyFailsFast() {
+        assertThrows(IllegalStateException.class,
+                () -> new JwtKeyProvider(new JwtProperties(" ", null, null, "test-issuer", Duration.ofMinutes(5))));
     }
 
     @Test

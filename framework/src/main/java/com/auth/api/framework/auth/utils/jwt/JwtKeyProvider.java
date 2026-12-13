@@ -15,7 +15,7 @@ import java.util.Base64;
 import java.util.HexFormat;
 
 /**
- * Carrega (ou gera) o par de chaves RSA usado para assinar/validar os access tokens.
+ * Carrega o par de chaves RSA usado para assinar/validar os access tokens.
  */
 @Slf4j
 @Component
@@ -26,6 +26,9 @@ public class JwtKeyProvider {
     private final String keyId;
 
     public JwtKeyProvider(JwtProperties properties) {
+        if (isBlank(properties.privateKey())) {
+            throw new IllegalStateException("app.jwt.private-key (JWT_PRIVATE_KEY) é obrigatória. Veja docs/jwt-public-key.md");
+        }
         try {
             this.privateKey = parsePrivateKey(properties.privateKey());
             this.publicKey = isBlank(properties.publicKey())

@@ -163,6 +163,7 @@ Todas as rotas usam o prefixo de contexto `/api/v1`.
 - **Proteção CSRF** no modo SPA (`csrf.spa()`): cookie `XSRF-TOKEN` + header `X-XSRF-TOKEN`, com exceções apenas para os endpoints públicos de autenticação.
 - **Lock otimista** (`@Version`) em usuários, desafios MFA, segredos TOTP e códigos de recuperação: requisições concorrentes não reutilizam o mesmo desafio/código nem sobrescrevem alterações umas das outras (409).
 - **Refresh recusa usuário inativo/não verificado** e revoga a sessão, em vez de renová-la por até 30 dias.
+- **Chave pública JWT (RS256)** para outros serviços validarem o token via JWKS: veja [docs/jwt-public-key.md](docs/jwt-public-key.md).
 - Pendências de segurança conhecidas ficam em [`docs/to-do/`](docs/to-do/).
 - **Filtro de autenticação próprio** (`SecurityFilter extends OncePerRequestFilter`) que valida o JWT do cookie e popula o `SecurityContext`.
 - **RBAC declarativo customizado**: anotação `@RequiredRole(Roles.ADMIN)` interpretada por um `AuthorizationManager` registrado como interceptor de método (`AuthorizationManagerBeforeMethodInterceptor`).

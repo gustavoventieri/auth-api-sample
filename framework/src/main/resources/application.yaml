@@ -53,10 +53,10 @@ server:
 
 app:
   jwt:
-    # RSA (RS256). PEM PKCS#8 / X.509; vazio = par efêmero (apenas dev). Gere com:
+    # RSA (RS256). Chave privada PEM PKCS#8 (obrigatória); a pública é derivada dela. Gere com:
     #   openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out jwt-private.pem
     #   openssl rsa -in jwt-private.pem -pubout -out jwt-public.pem
-    private-key: ${JWT_PRIVATE_KEY:}
+    private-key: ${JWT_PRIVATE_KEY}
     key-id: ${JWT_KEY_ID:}
     issuer: ${JWT_ISSUER}
     expiration: ${JWT_EXPIRATION_TIME}
