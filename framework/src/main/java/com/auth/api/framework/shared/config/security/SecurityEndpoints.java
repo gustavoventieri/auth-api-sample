@@ -19,6 +19,9 @@ public final class SecurityEndpoints {
 
             "/sessions/refresh",
 
+            "/.well-known/jwks.json",
+            "/.well-known/public-key.pem",
+
             "/scalar",
             "/scalar/**",
 
@@ -53,6 +56,8 @@ public final class SecurityEndpoints {
                 || path.equals("/auth/mfa/totp/verify")
                 || path.equals("/auth/mfa/recovery")
                 || path.equals("/sessions/refresh")
+                || path.equals("/.well-known/jwks.json")
+                || path.equals("/.well-known/public-key.pem")
                 || path.equals("/scalar")
                 || path.startsWith("/scalar/")
                 || path.equals("/v3/api-docs")
