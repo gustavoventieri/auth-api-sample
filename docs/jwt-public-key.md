@@ -4,7 +4,7 @@
 
 O access token é assinado com **RS256** (RSA + SHA-256). A API assina com a **chave privada** e
 publica a **chave pública**, para que outros serviços (microserviços, gateways) validem o token
-**sem conhecer nenhum segredo** e sem chamar a auth-api a cada request.
+**sem conhecer nenhum segredo** e sem chamar a authkit a cada request.
 
 ## Sumário
 
@@ -23,7 +23,7 @@ publica a **chave pública**, para que outros serviços (microserviços, gateway
 ```mermaid
 sequenceDiagram
     participant U as Cliente
-    participant A as auth-api
+    participant A as authkit
     participant M as Microserviço
 
     U->>A: POST /auth/mfa/totp/verify
@@ -34,7 +34,7 @@ sequenceDiagram
     M->>M: valida assinatura com a chave pública
 ```
 
-- Só a auth-api tem a chave privada, então só ela consegue **emitir** tokens.
+- Só a authkit tem a chave privada, então só ela consegue **emitir** tokens.
 - A chave pública pode ser distribuída livremente: serve apenas para **validar**.
 - Os claims do token são `iss`, `sub` (id do usuário), `role`, `iat` e `exp`.
 
@@ -71,7 +71,7 @@ Ambos enviam `Cache-Control: public, max-age=3600`.
   geração automática de chave, justamente para os tokens não perderem a validade a cada restart.
 - A chave privada é segredo: não commite (`env.properties` já está no `.gitignore`; adicione
   `*.pem` se guardar o arquivo no projeto) e, em produção, injete por secret.
-- Com mais de uma instância da auth-api, **todas** devem usar a mesma chave privada.
+- Com mais de uma instância da authkit, **todas** devem usar a mesma chave privada.
 
 ## Gerando o par de chaves
 
@@ -112,7 +112,7 @@ O serviço consumidor só precisa da URL do JWKS e do issuer.
 
 | Dado                | Valor                                                    |
 |---------------------|----------------------------------------------------------|
-| JWKS                | `http://<auth-api>:<porta>/api/v1/.well-known/jwks.json` |
+| JWKS                | `http://<authkit>:<porta>/api/v1/.well-known/jwks.json` |
 | Algoritmo           | `RS256`                                                  |
 | Issuer              | mesmo valor de `JWT_ISSUER`                              |
 | Token               | cookie `access_token` (ou `Authorization: Bearer`)       |
@@ -125,19 +125,19 @@ spring:
     oauth2:
       resourceserver:
         jwt:
-          jwk-set-uri: http://auth-api:8080/api/v1/.well-known/jwks.json
+          jwk-set-uri: http://authkit:8080/api/v1/.well-known/jwks.json
 ```
 
 ```java
 @Bean
 JwtDecoder jwtDecoder(@Value("${spring.security.oauth2.resourceserver.jwt.jwk-set-uri}") String uri) {
     NimbusJwtDecoder decoder = NimbusJwtDecoder.withJwkSetUri(uri).build();
-    decoder.setJwtValidator(JwtValidators.createDefaultWithIssuer("Financial API"));
+    decoder.setJwtValidator(JwtValidators.createDefaultWithIssuer("AuthKit"));
     return decoder;
 }
 ```
 
-- Não use `issuer-uri`: ele depende de `/.well-known/openid-configuration`, que a auth-api não expõe.
+- Não use `issuer-uri`: ele depende de `/.well-known/openid-configuration`, que a authkit não expõe.
 - Para usar a claim `role` em `@PreAuthorize`, configure um `JwtGrantedAuthoritiesConverter` com
   `setAuthoritiesClaimName("role")` e prefixo `ROLE_`.
 - Se o token vier no cookie `access_token`, registre um `BearerTokenResolver` que o leia.

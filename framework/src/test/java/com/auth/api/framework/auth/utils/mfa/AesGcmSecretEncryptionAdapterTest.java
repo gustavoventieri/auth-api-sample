@@ -13,7 +13,7 @@ class AesGcmSecretEncryptionAdapterTest {
     }
 
     private final AesGcmSecretEncryptionAdapter adapter =
-            new AesGcmSecretEncryptionAdapter(new MfaProperties("Financial API", key(32)));
+            new AesGcmSecretEncryptionAdapter(new MfaProperties("AuthKit", key(32)));
 
     @Test
     void encryptsAndDecryptsRoundTrip() {

@@ -64,5 +64,5 @@ app:
     bcrypt:
       strength: ${BCRYPT_FACTOR}
     mfa:
-      issuer: ${MFA_ISSUER:Financial API}
+      issuer: ${MFA_ISSUER:AuthKit}
       encryption-key: ${MFA_ENCRYPTION_KEY}

@@ -13,9 +13,9 @@ jobs:
       - name: Build Docker Image
         run: |
           docker build \
-            -t financial-api:test \
+            -t authkit:test \
             .
 
       - name: Test Docker Image
         run: |
-          docker images financial-api:test
+          docker images authkit:test
